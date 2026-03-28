@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microsoft Edge — A Product Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Microsoft_Edge_logo_%282019%29.svg/250px-Microsoft_Edge_logo_%282019%29.svg.png">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0f0f;
+    --paper: #f5f2ec;
+    --muted: #8a8a8a;
+    --edge-blue: #0078d4;
+    --edge-teal: #00b4d8;
+    --warn: #c0392b;
+    --accent-line: #0078d4;
+    --border: #d8d3c8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(245,242,236,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-brand {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ── SECTIONS ── */
+  section { padding: 7rem 4rem; max-width: 1200px; margin: 0 auto; }
+  .full-bleed { max-width: none; padding-left: 0; padding-right: 0; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 4rem 5rem;
+    position: relative; overflow: hidden;
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-bg-text {
+    position: absolute; top: 50%; left: -2rem;
+    transform: translateY(-55%);
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(10rem, 22vw, 22rem);
+    font-weight: 900;
+    color: rgba(0,120,212,0.05);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--edge-blue); margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.8s 0.3s ease forwards;
+  }
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 8vw, 6.5rem);
+    font-weight: 900; line-height: 0.95;
+    color: var(--ink); margin-bottom: 2rem;
+    opacity: 0; animation: fadeUp 0.8s 0.5s ease forwards;
+  }
+  .hero-title em { font-style: normal; color: var(--edge-blue); font-weight: 500; }
+  .hero-subtitle {
+    max-width: 560px;
+    font-size: 1.05rem; color: var(--muted); line-height: 1.6;
+    opacity: 0; animation: fadeUp 0.8s 0.7s ease forwards;
+  }
+  .hero-meta {
+    margin-top: 3rem;
+    display: flex; align-items: center; gap: 2rem;
+    opacity: 0; animation: fadeUp 0.8s 0.9s ease forwards;
+  }
+  .hero-stats {
+    display: flex; gap: 3rem;
+  }
+  .stat { text-align: left; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem; font-weight: 700; color: var(--ink);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); margin-top: 0.3rem;
+  }
+  .hero-divider {
+    width: 1px; height: 60px; background: var(--border);
+  }
+  .author-credit {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.1em;
+    color: var(--muted); line-height: 1.5;
+  }
+  .author-credit span { color: var(--ink); font-weight: 400; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── TYPOGRAPHY ── */
+  h2.section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 700; line-height: 1.1;
+    color: var(--ink); margin-bottom: 1rem;
+  }
+  h2.section-title em { font-style: normal; color: var(--edge-blue); font-weight: 400; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--edge-blue); margin-bottom: 1rem; display: block;
+  }
+  .lead {
+    font-size: 1.1rem; color: var(--muted); max-width: 620px;
+    line-height: 1.75; margin-bottom: 3rem;
+  }
+  p { margin-bottom: 1rem; font-size: 0.97rem; line-height: 1.75; }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative; padding-left: 2rem;
+    border-left: 1px solid var(--border);
+  }
+  .tl-item { margin-bottom: 3.5rem; position: relative; }
+  .tl-dot {
+    position: absolute; left: -2.4rem; top: 0.4rem;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--edge-blue); border: 2px solid var(--paper);
+    box-shadow: 0 0 0 2px var(--edge-blue);
+  }
+  .tl-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--edge-blue);
+    margin-bottom: 0.3rem;
+  }
+  .tl-heading {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--ink); margin-bottom: 0.5rem;
+  }
+  .tl-body { font-size: 0.92rem; color: #4a4a4a; max-width: 540px; }
+
+  /* ── GRID CARDS ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5px;
+    border: 1.5px solid var(--border);
+    margin: 3rem 0;
+  }
+  .card {
+    padding: 2rem 1.8rem;
+    border: 1.5px solid var(--border);
+    background: var(--paper);
+    transition: background 0.2s;
+  }
+  .card:hover { background: #fff; }
+  .card-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem; font-weight: 900;
+    color: rgba(0,120,212,0.12);
+    line-height: 1; margin-bottom: 0.8rem;
+  }
+  .card h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--ink); margin-bottom: 0.6rem;
+  }
+  .card p { font-size: 0.88rem; color: #5a5a5a; margin: 0; }
+
+  /* ── QUOTE BLOCK ── */
+  .pull-quote {
+    padding: 4rem 4rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--ink);
+    margin: 0;
+  }
+  .pull-quote blockquote {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-style: normal;
+    color: #f5f2ec;
+    line-height: 1.45;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .pull-quote cite {
+    display: block; margin-top: 1.5rem;
+    font-family: 'DM Mono', monospace;
+    font-style: normal; font-size: 0.68rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(245,242,236,0.4);
+    text-align: center;
+  }
+
+  /* ── TWO COL ── */
+  .two-col {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: start;
+  }
+  @media (max-width: 768px) {
+    .two-col { grid-template-columns: 1fr; gap: 2rem; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .hero { padding: 0 1.5rem 3rem; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    .pull-quote { padding: 3rem 1.5rem; }
+  }
+
+  /* ── MARKET TABLE ── */
+  .mkt-table {
+    width: 100%; border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  .mkt-table thead tr {
+    border-bottom: 2px solid var(--ink);
+  }
+  .mkt-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); padding: 0.8rem 0.5rem;
+    text-align: left; font-weight: 400;
+  }
+  .mkt-table td {
+    padding: 1rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink);
+  }
+  .mkt-table .browser-name { font-weight: 500; }
+  .badge {
+    display: inline-block; padding: 0.15rem 0.5rem;
+    border-radius: 2px; font-size: 0.72rem;
+    font-family: 'DM Mono', monospace;
+  }
+  .badge-grow { background: #e6f4ea; color: #1e7e34; }
+  .badge-fall { background: #fdecea; color: var(--warn); }
+  .badge-stbl { background: #e8f0fe; color: #1967d2; }
+
+  /* ── BAR CHART ── */
+  .bar-wrap { margin: 2rem 0; }
+  .bar-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+  .bar-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; width: 80px; text-align: right;
+    color: var(--muted);
+  }
+  .bar-track {
+    flex: 1; height: 6px; background: var(--border);
+    border-radius: 3px; overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%; border-radius: 3px;
+    background: var(--edge-blue);
+    transform: scaleX(0); transform-origin: left;
+    animation: barGrow 1.2s ease forwards;
+  }
+  .bar-pct {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; color: var(--ink); width: 48px;
+  }
+  @keyframes barGrow { to { transform: scaleX(1); } }
+
+  /* ── SWOT ── */
+  .swot-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; border: 1px solid var(--border);
+  }
+  .swot-cell {
+    padding: 2.5rem 2rem;
+    border: 1px solid var(--border);
+  }
+  .swot-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+  .swot-s .swot-title { color: #1e7e34; }
+  .swot-w .swot-title { color: var(--warn); }
+  .swot-o .swot-title { color: #0078d4; }
+  .swot-t .swot-title { color: #7d3c98; }
+  .swot-list { list-style: none; }
+  .swot-list li {
+    font-size: 0.88rem; color: #3a3a3a; padding: 0.35rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    display: flex; align-items: flex-start; gap: 0.5rem;
+  }
+  .swot-list li::before { content: '—'; color: var(--border); flex-shrink: 0; }
+
+  /* ── HATE SECTION ── */
+  .hate-items { display: flex; flex-direction: column; gap: 2px; }
+  .hate-item {
+    padding: 1.8rem 2rem;
+    background: #fff;
+    border-left: 3px solid var(--warn);
+    display: grid; grid-template-columns: 2.5rem 1fr;
+    gap: 1rem; align-items: start;
+    transition: transform 0.15s;
+  }
+  .hate-item:hover { transform: translateX(4px); }
+  .hate-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem; font-weight: 900;
+    color: rgba(192,57,43,0.15); line-height: 1;
+  }
+  .hate-item h3 {
+    font-size: 0.9rem; font-weight: 500;
+    color: var(--ink); margin-bottom: 0.4rem;
+  }
+  .hate-item p { font-size: 0.85rem; color: var(--muted); margin: 0; }
+
+  /* ── LESSONS ── */
+  .lessons-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; background: var(--border);
+    margin-top: 3rem;
+  }
+  @media (max-width: 768px) {
+    .lessons-grid { grid-template-columns: 1fr; }
+    .swot-grid { grid-template-columns: 1fr; }
+  }
+  .lesson {
+    background: var(--paper);
+    padding: 2.2rem 1.8rem;
+    transition: background 0.2s;
+  }
+  .lesson:hover { background: #fff; }
+  .lesson-icon {
+    font-size: 1.5rem; margin-bottom: 1rem;
+    display: block;
+  }
+  .lesson h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--ink); margin-bottom: 0.5rem;
+  }
+  .lesson p { font-size: 0.85rem; color: #5a5a5a; margin: 0; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 4rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: flex-end;
+    gap: 2rem; flex-wrap: wrap;
+  }
+  .footer-left h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem; font-weight: 900; color: var(--ink);
+  }
+  .footer-left p {
+    font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem;
+    font-family: 'DM Mono', monospace; letter-spacing: 0.05em;
+  }
+  .footer-right {
+    text-align: right;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.1em;
+    color: var(--muted); line-height: 1.8;
+  }
+  .footer-right span { color: var(--ink); }
+
+  /* ── DIVIDER ── */
+  .rule { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* ── INLINE HIGHLIGHT ── */
+  .hl { color: var(--edge-blue); font-weight: 500; }
+  .hl-warn { color: var(--warn); font-weight: 500; }
+
+  /* ── IMAGES ── */
+  .img-frame {
+    width: 100%; overflow: hidden;
+    border: 1px solid var(--border);
+    position: relative;
+    background: #e8e4dc;
+  }
+  .img-frame img {
+    width: 100%; height: 100%; object-fit: cover;
+    display: block;
+    filter: grayscale(15%) contrast(1.02);
+    transition: transform 0.6s ease, filter 0.4s ease;
+  }
+  .img-frame:hover img { transform: scale(1.02); }
+  .img-caption {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin-top: 0.6rem;
+    padding-left: 0.2rem;
+  }
+  .img-hero-float {
+    position: absolute; right: 4rem; top: 50%;
+    transform: translateY(-50%);
+    width: min(38%, 480px);
+    z-index: 1;
+    opacity: 0; animation: fadeUp 1s 1s ease forwards;
+  }
+  .img-hero-float .img-frame { height: 320px; }
+  .photo-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem; margin: 3rem 0;
+  }
+  .photo-grid .img-frame { height: 240px; }
+  .photo-full { margin: 3rem 0; }
+  .photo-full .img-frame { height: 380px; }
+  .photo-inline { margin: 2.5rem 0; }
+  .photo-inline .img-frame { height: 300px; }
+  .photo-sidebar {
+    position: sticky; top: 6rem;
+  }
+  .photo-sidebar .img-frame { height: 260px; margin-bottom: 1rem; }
+
+  @media (max-width: 768px) {
+    .img-hero-float { display: none; }
+    .photo-grid { grid-template-columns: 1fr; }
+  }
+
+  /* scroll indicator */
+  .scroll-hint {
+    position: absolute; bottom: 2rem; right: 4rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 0.8rem;
+    opacity: 0; animation: fadeUp 0.8s 1.2s ease forwards;
+  }
+  .scroll-hint::before {
+    content: '';
+    display: block; width: 40px; height: 1px; background: var(--border);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Microsoft Edge</div>
+  <ul class="nav-links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#hate">The Problem</a></li>
+    <li><a href="#market">Market</a></li>
+    <li><a href="#swot">SWOT</a></li>
+    <li><a href="#lessons">Lessons</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="img-hero-float">
+    <div class="img-frame" ; display:flex; align-items:center; justify-content:center;>
+      <img src="https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/19341372/microsoftedgenewlogo.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=1080"
+           style="object-fit: contain; width:100%; height:100%;"
+           alt="Microsoft Edge Browser logo">
+    </div>
+    <div class="img-caption">Microsoft Edge — Chromium Era (2020–Present)</div>
+  </div>
+  <div class="hero-bg-text">EDGE</div>
+  <h1 class="hero-title">The Browser<br>that <em>people refused</em><br>to love.</h1>
+  <p class="hero-subtitle">From Internet Explorer's graveyard to Chromium's second act — a forensic look at how Microsoft built a genuinely good browser and still can't make people want it.</p>
+  <div class="hero-meta">
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">13.3%</div>
+        <div class="stat-label">Global Share</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">#3</div>
+        <div class="stat-label">Browser Rank</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">600M+</div>
+        <div class="stat-label">Active Users</div>
+      </div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="author-credit">
+      A case study / product study by<br>
+      <span>Siddhanta Ghosh</span>
+    </div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <span class="section-label">§ 01 — The Browser's History</span>
+  <div class="two-col">
+    <div>
+      <h2 class="section-title">From Dominance<br>to <em>Disgrace</em><br>to Reboot.</h2>
+    </div>
+    <div>
+      <p class="lead">Microsoft's browser story spans three decades, two rendering engines, and one spectacular fall from grace — before a quiet, technically impressive comeback that most users still refuse to acknowledge.</p>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1995 – 2015</div>
+      <div class="tl-heading">Internet Explorer Era</div>
+      <p class="tl-body">Launched with Windows 95, IE peaked at 95% market share by 2003 during the browser wars. Then Firefox arrived in 2004, Chrome in 2008, and IE's long, ugly decline began. Slow, buggy, and a developer nightmare — IE became a cultural punchline.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2015 – 2019</div>
+      <div class="tl-heading">Legacy Edge (EdgeHTML)</div>
+      <p class="tl-body">Launched with Windows 10, built on Microsoft's proprietary EdgeHTML engine. Clean design, fresh start — but crippled by compatibility failures, slow update cycles (twice yearly), and microscopic extension support. Market share never broke 5%. Users called it the browser you use to download Chrome.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2019</div>
+      <div class="tl-heading">The Chromium Pivot</div>
+      <p class="tl-body">Microsoft quietly admitted defeat on EdgeHTML and rebuilt the browser on Google's Chromium core. A bold, honest move that solved compatibility overnight — and one that the press called a surrender. In reality, it was the smartest decision Edge ever made.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2020 – 2023</div>
+      <div class="tl-heading">Rapid Growth &amp; Innovation</div>
+      <p class="tl-body">Chromium Edge launched January 2020. Rapid feature additions — Collections, Vertical Tabs, Shopping tools, Sleeping Tabs. Market share climbed to 13.3%. The browser became genuinely competitive, loaded with productivity tools no competitor offered.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2023 – Present</div>
+      <div class="tl-heading">AI-First Browser</div>
+      <p class="tl-body">Integration of Microsoft Copilot (GPT-4 powered) positioned Edge as the first mainstream AI browser. Sidebar capabilities, intelligent content generation, image creation via DALL-E 3 — Edge became technically the most feature-rich browser on the market. Yet the perception gap stubbornly remains.</p>
+    </div>
+  </div>
+
+  <!-- Photo Grid: History -->
+  <div class="photo-grid">
+    <div>
+      <div class="img-frame" style="height:240px; background: #e8eaf6; display:flex; align-items:center; justify-content:center;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Internet_Explorer_10%2B11_logo.svg/500px-Internet_Explorer_10%2B11_logo.svg.png?_=20221227121945"
+             style="object-fit: contain; padding: 2.5rem; width:100%; height:100%;"
+             alt="Internet Explorer logo">
+      </div>
+      <div class="img-caption">Internet Explorer — peaked at 95% market share in 2003, ended as a meme</div>
+    </div>
+    <div>
+      <div class="img-frame" style="height:240px; background: linear-gradient(135deg, #001f3f 0%, #0078d4 100%); display:flex; align-items:center; justify-content:center;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Microsoft_Edge_logo_%282019%29.svg/250px-Microsoft_Edge_logo_%282019%29.svg.png"
+             style="object-fit: contain; padding: 2.5rem; width:100%; height:100%;"
+             alt="Microsoft Edge new logo 2019">
+      </div>
+      <div class="img-caption">Edge reborn — Chromium pivot announced 2018, launched January 2020</div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- THE HATE -->
+<section id="hate">
+  <span class="section-label">§ 02 — Why Users Rejected It</span>
+  <div class="two-col" style="margin-bottom: 3rem;">
+    <div>
+      <h2 class="section-title">Good Browser.<br><em>Hated</em><br>Browser.</h2>
+    </div>
+    <div>
+      <p class="lead">In a SlashGear reader poll, Edge scored just over 6% popularity — despite running the same Chromium engine as the 56% market-leading Chrome. The gap between technical quality and user sentiment tells a fascinating product story.</p>
+      <p style="color: var(--muted); font-size: 0.9rem;">The problem was never the rendering engine. It was everything surrounding it — trust, coercion, brand baggage, and design choices that put Microsoft's interests visibly ahead of the user's.</p>
+    </div>
+  </div>
+
+  <!-- Full-width image: Browser comparison visual -->
+  <div class="photo-full">
+    <div class="img-frame" style="height: 320px; background: #0f0f0f; display:flex; align-items:center; justify-content:center; gap: 4rem; flex-wrap:wrap; padding: 2rem;">
+      <div style="text-align:center;">
+        <img src="https://cdn-icons-png.flaticon.com/512/732/732205.png"
+             style="width:80px; height:80px; object-fit:contain; filter: drop-shadow(0 4px 12px rgba(255,255,255,0.1));" alt="Chrome">
+        <div style="color:#aaa; font-family:'DM Mono',monospace; font-size:0.65rem; margin-top:0.8rem; letter-spacing:0.1em;">CHROME<br><span style="color:#fff; font-size:1.1rem; font-family:'Syne',sans-serif;">63.5%</span></div>
+      </div>
+      <div style="text-align:center;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Firefox_logo%2C_2019.png?_=20200417133504"
+             style="width:80px; height:80px; object-fit:contain; filter: drop-shadow(0 4px 12px rgba(255,255,255,0.1));" alt="Firefox">
+        <div style="color:#aaa; font-family:'DM Mono',monospace; font-size:0.65rem; margin-top:0.8rem; letter-spacing:0.1em;">FIREFOX<br><span style="color:#fff; font-size:1.1rem; font-family:'Syne',sans-serif;">2.8%</span></div>
+      </div>
+      <div style="text-align:center; position:relative;">
+        <div style="position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:#0078d4; color:#fff; font-family:'DM Mono',monospace; font-size:0.55rem; letter-spacing:0.12em; padding:0.2rem 0.6rem; white-space:nowrap;"></div>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Microsoft_Edge_logo_%282019%29.svg/250px-Microsoft_Edge_logo_%282019%29.svg.png"
+             style="width:96px; height:96px; object-fit:contain; filter: drop-shadow(0 4px 20px rgba(0,180,216,0.5));" alt="Edge">
+        <div style="color:#aaa; font-family:'DM Mono',monospace; font-size:0.65rem; margin-top:0.8rem; letter-spacing:0.1em;">EDGE<br><span style="color:#00b4d8; font-size:1.1rem; font-family:'Syne',sans-serif;">13.3%</span></div>
+      </div>
+      <div style="text-align:center;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Brave_lion_icon.svg/512px-Brave_lion_icon.svg.png"
+             onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/5/51/Brave_icon_lionface.png';"
+             style="width:80px; height:80px; object-fit:contain; filter: drop-shadow(0 4px 12px rgba(255,255,255,0.1));" alt="Brave">
+        <div style="color:#aaa; font-family:'DM Mono',monospace; font-size:0.65rem; margin-top:0.8rem; letter-spacing:0.1em;">BRAVE<br><span style="color:#fff; font-size:1.1rem; font-family:'Syne',sans-serif;">approx - 3%</span></div>
+      </div>
+    </div>
+    <div class="img-caption">Browser market snapshot 2025 — same Chromium engine under the hood, wildly different user adoption</div>
+  </div>
+
+  <div class="hate-items">
+    <div class="hate-item">
+      <div class="hate-num">01</div>
+      <div>
+        <h3>The Ghost of Internet Explorer</h3>
+        <p>Internet Explorer poisoned the well for a generation. Slow, insecure, and famously hostile to web standards — IE became the browser people used only to download a real browser. Edge inherited this reputation wholesale. Many users never gave Chromium Edge a fair evaluation because the Microsoft browser badge alone triggered reflexive avoidance. A younger generation knew IE as a meme; an older one remembered its genuine failures. Either way, Edge started every conversation in the hole.</p>
+      </div>
+    </div>
+    <div class="hate-item">
+      <div class="hate-num">02</div>
+      <div>
+        <h3>Forced on Users — Never Chosen</h3>
+        <p>Edge comes pre-installed on every Windows machine. When users set another browser as default, Windows 11 began redirecting certain links back to Edge anyway — search results, Outlook links, help pages. Microsoft made it deliberately difficult to fully escape. Users complained loudly that they never chose Edge, couldn't fully remove it, and felt coerced. Perceived coercion kills brand affection, regardless of product quality. "I never chose to use Edge" became the defining emotional frame.</p>
+      </div>
+    </div>
+    <div class="hate-item">
+      <div class="hate-num">03</div>
+      <div>
+        <h3>Aggressive, Intrusive Marketing</h3>
+        <p>Edge employed a persistent, almost desperate marketing approach. Pop-ups during Windows setup urging users not to switch. Alerts when Chrome was detected as the default. MSN News feeds and shopping suggestions baked into the new tab page. Constant nudges about Copilot, Microsoft Rewards, and Office 365. Users described it as a browser that relentlessly nags — prioritising Microsoft's commercial interests over the browsing experience. One Microsoft community post read simply: "I HATE EDGE. I don't think a piece of software has ever annoyed me as much."</p>
+      </div>
+    </div>
+    <div class="hate-item">
+      <div class="hate-num">04</div>
+      <div>
+        <h3>Feature Bloat Over User Needs</h3>
+        <p>Edge's UX analysis reveals a core tension: the product accumulated so many features — Shopping tools, Gaming hub, Workspaces, Copilot sidebar, Collections, Vertical Tabs, Immersive Reader — that navigating settings became labyrinthine. Promotional content on the new tab page felt like ads. Some features followed entirely different design paradigms, creating inconsistency. Power users were overwhelmed; casual users were confused. The browser optimised for feature count rather than coherent, focused experience.</p>
+      </div>
+    </div>
+    <div class="hate-item">
+      <div class="hate-num">05</div>
+      <div>
+        <h3>Legacy EdgeHTML's Lasting Damage</h3>
+        <p>The 2015–2019 version of Edge — built on EdgeHTML — was genuinely bad. Update cycles of twice a year meant known bugs persisted for months. The extension library was a fraction of Chrome's. Compatibility failures with everyday websites were common. Developers experienced real pain: Edge created a new accessibility API without informing developers, leaving assistive technology teams a full year behind. By the time Chromium Edge arrived and fixed these issues, the product's reputation was already calcified in the minds of developers and power users who influence mainstream adoption.</p>
+      </div>
+    </div>
+    <div class="hate-item">
+      <div class="hate-num">06</div>
+      <div>
+        <h3>Chrome's Network Effect &amp; Switching Costs</h3>
+        <p>Chrome's 63.5% dominance isn't purely merit — it's reinforced by deep network effects. Saved passwords, extensions, browsing history, synced bookmarks, and years of muscle memory all create significant switching costs. Developers build and test for Chrome first; many extensions appear on the Chrome Web Store before Edge's Addons store. Even users who acknowledged Edge's technical quality admitted they had no reason to switch. The status quo bias, combined with Chrome's Google services integration, made Edge an uphill battle even when the browser itself was excellent.</p>
+      </div>
+    </div>
+    <div class="hate-item">
+      <div class="hate-num">07</div>
+      <div>
+        <h3>Privacy Perceptions &amp; Telemetry Concerns</h3>
+        <p>Microsoft collects diagnostic telemetry through Edge — configurable, but on by default. In an era of heightened privacy awareness, users migrating from Chrome to escape Google's data collection found Microsoft waiting with its own data ecosystem. Edge's tight integration with Microsoft accounts, Bing, and Azure felt like swapping one surveillance architecture for another. Privacy-first alternatives like Brave and Firefox captured the "anti-establishment browser" identity that Edge, with its corporate Windows branding, could never credibly claim.</p>
+      </div>
+    </div>
+    <div class="hate-item">
+      <div class="hate-num">08</div>
+      <div>
+        <h3>Weak Mobile Presence</h3>
+        <p>While Chrome owns Android and Safari owns iOS, Edge's mobile story remained thin. iOS users — representing over 70% of Edge's mobile traffic — encountered a browser with fewer desktop features, limited integration with mobile workflows, and no path to becoming the default browser on Apple devices. Without mobile dominance, Edge couldn't build the cross-device ecosystem stickiness that keeps Chrome users loyal across platforms.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copilot AI feature visual -->
+  <div class="photo-inline">
+    <div class="img-frame" style="height: 300px; background: linear-gradient(135deg, #001a33 0%, #003366 40%, #0078d4 100%); display:flex; align-items:center; justify-content:center; gap:3rem; padding:2rem; flex-wrap:wrap;">
+      <div style="flex:1; min-width:200px;">
+        <div style="color:rgba(255,255,255,0.4); font-family:'DM Mono',monospace; font-size:0.62rem; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:1rem;">AI Integration</div>
+        <div style="color:#fff; font-family:'Syne',sans-serif; font-size:clamp(1.4rem,3vw,2.2rem); font-weight:700; line-height:1.2; margin-bottom:0.8rem;">Microsoft<br>Copilot</div>
+        <div style="color:rgba(255,255,255,0.6); font-family:'DM Sans',sans-serif; font-size:0.85rem; line-height:1.6;">GPT-4 powered · Sidebar integrated<br>First major browser with built-in AI</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:0.8rem; flex:1; min-width:180px;">
+        <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:4px; padding:0.8rem 1rem;">
+          <div style="color:rgba(255,255,255,0.5); font-family:'DM Mono',monospace; font-size:0.6rem; letter-spacing:0.1em; margin-bottom:0.3rem;">CHROME</div>
+          <div style="color:#fff; font-family:'DM Sans',sans-serif; font-size:0.8rem;">Gemini — added late 2023</div>
+        </div>
+        <div style="background:rgba(0,180,216,0.15); border:1px solid rgba(0,180,216,0.35); border-radius:4px; padding:0.8rem 1rem;">
+          <div style="color:#00b4d8; font-family:'DM Mono',monospace; font-size:0.6rem; letter-spacing:0.1em; margin-bottom:0.3rem;">EDGE ✓ FIRST MOVER</div>
+          <div style="color:#fff; font-family:'DM Sans',sans-serif; font-size:0.8rem;">Copilot — launched Feb 2023</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:4px; padding:0.8rem 1rem;">
+          <div style="color:rgba(255,255,255,0.5); font-family:'DM Mono',monospace; font-size:0.6rem; letter-spacing:0.1em; margin-bottom:0.3rem;">SAFARI / FIREFOX</div>
+          <div style="color:rgba(255,255,255,0.5); font-family:'DM Sans',sans-serif; font-size:0.8rem;">No native AI integration</div>
+        </div>
+      </div>
+    </div>
+    <div class="img-caption">Copilot in Edge — the first browser with integrated GPT-4, launched February 2023, months ahead of Chrome's Gemini rollout</div>
+  </div>
+</section>
+
+<!-- PULL QUOTE -->
+<div class="pull-quote full-bleed">
+  <blockquote>
+    "Edge has everything it needs to be a success. There is, however, a slight problem: people hate it. Microsoft has made Edge far too easy to hate."
+    <cite>— SlashGear, February 2023</cite>
+  </blockquote>
+</div>
+
+<!-- MARKET -->
+<section id="market">
+  <span class="section-label">§ 03 — Market Position</span>
+  <div class="two-col" style="margin-bottom: 3rem; align-items: start;">
+    <div>
+      <h2 class="section-title">The Numbers<br>Behind the<br><em>Story.</em></h2>
+      <p style="color: var(--muted); font-size: 0.9rem; margin-top: 1rem;">Edge grew from 3.4% in 2020 to 13.3% by 2025 — a nearly 4× increase. Remarkable. Yet Chrome's 63.5% remains a mountain Edge has not come close to challenging.</p>
+
+      <div class="bar-wrap" style="margin-top: 2.5rem;">
+        <div class="bar-row">
+          <div class="bar-label">Chrome</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 63.5%; animation-delay: 0.1s;"></div></div>
+          <div class="bar-pct">63.5%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Safari</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 20.4%; animation-delay: 0.3s; background: #555;"></div></div>
+          <div class="bar-pct">20.4%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Edge</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 13.3%; animation-delay: 0.5s; background: var(--edge-teal);"></div></div>
+          <div class="bar-pct">13.3%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Firefox</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 2.8%; animation-delay: 0.7s; background: #e8892b;"></div></div>
+          <div class="bar-pct">2.8%</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <table class="mkt-table">
+        <thead>
+          <tr>
+            <th>Browser</th>
+            <th>Share (2025)</th>
+            <th>Trend</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="browser-name">Chrome</td>
+            <td>63.5%</td>
+            <td><span class="badge badge-fall">↓ Declining</span></td>
+          </tr>
+          <tr>
+            <td class="browser-name">Safari</td>
+            <td>20.4%</td>
+            <td><span class="badge badge-stbl">→ Stable</span></td>
+          </tr>
+          <tr>
+            <td class="browser-name">Edge</td>
+            <td>13.3%</td>
+            <td><span class="badge badge-grow">↑ Growing</span></td>
+          </tr>
+          <tr>
+            <td class="browser-name">Firefox</td>
+            <td>2.8%</td>
+            <td><span class="badge badge-fall">↓ Declining</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top: 2.5rem;">
+        <div class="card-grid" style="margin: 0; grid-template-columns: 1fr 1fr;">
+          <div class="card" style="border: 1px solid var(--border);">
+            <div class="card-num">75%</div>
+            <h3>Fortune 500</h3>
+            <p>Enterprise adoption — Edge's true stronghold, winning where Chrome can't with IE Mode &amp; Azure AD.</p>
+          </div>
+          <div class="card" style="border: 1px solid var(--border);">
+            <div class="card-num">+25%</div>
+            <h3>YoY Growth</h3>
+            <p>Consistent year-over-year user growth 2023–2025, driven by Windows 11 defaults.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- BUSINESS MODEL -->
+<section>
+  <span class="section-label">§ 04 — Business Model</span>
+  <h2 class="section-title" style="margin-bottom: 1rem;">Edge Isn't a<br>Browser. It's a<br><em>Gateway.</em></h2>
+  <p class="lead">Edge is not a standalone profit centre. Every user is potentially a Bing user, a Microsoft 365 subscriber, and an Azure customer.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-num">$1B</div>
+      <h3>Search Revenue</h3>
+      <p>Default Bing search generates an estimated $1–2B annually from Edge-driven advertising traffic.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">🛒</div>
+      <h3>E-commerce</h3>
+      <p>Shopping features with cashback, coupons, and price tracking generate affiliate commissions from retail partnerships.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">🏢</div>
+      <h3>Enterprise Licensing</h3>
+      <p>Premium enterprise features bundled with Microsoft 365 E3/E5 subscriptions worth hundreds annually per seat.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">🤖</div>
+      <h3>AI Services</h3>
+      <p>Copilot integration promotes paid Microsoft 365 Copilot subscriptions for advanced AI features.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">🔗</div>
+      <h3>Ecosystem Lock-in</h3>
+      <p>Drives adoption of OneDrive, Office 365, Azure, and Windows — every Edge user deepens the Microsoft flywheel.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">📊</div>
+      <h3>Data Insights</h3>
+      <p>Anonymous telemetry improves Microsoft's AI models and enhances Bing search and advertising targeting.</p>
+    </div>
+  </div>
+
+  <!-- Enterprise & Performance visual grid -->
+  <div class="photo-grid" style="margin-top: 2rem;">
+    <div>
+      <div class="img-frame" style="height:220px; background: #f8f9fa; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2rem; gap:1rem;">
+        <div style="display:flex; gap:1rem; align-items:center;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Microsoft_Edge_logo_%282019%29.svg/256px-Microsoft_Edge_logo_%282019%29.svg.png"
+               style="width:48px; height:48px; object-fit:contain;" alt="Edge">
+          <div style="color:#0f0f0f; font-family:'Syne',sans-serif; font-size:1rem; font-weight:700;">for Business</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:'Syne',sans-serif; font-size:2.5rem; font-weight:800; color:#0078d4; line-height:1;">75%</div>
+          <div style="font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:#8a8a8a; margin-top:0.3rem;">Fortune 500 companies</div>
+        </div>
+      </div>
+      <div class="img-caption">Edge for Business — dominant in enterprise, winning where Chrome can't compete</div>
+    </div>
+    <div>
+      <div class="img-frame" style="height:220px; background: #0f0f0f; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2rem; gap:1rem;">
+        <div style="font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.4);">Memory Reduction</div>
+        <div style="font-family:'Syne',sans-serif; font-size:3.5rem; font-weight:800; color:#00b4d8; line-height:1;">82%</div>
+        <div style="font-family:'DM Sans',sans-serif; font-size:0.82rem; color:rgba(255,255,255,0.6); text-align:center; line-height:1.5;">Sleeping Tabs technology<br>vs Chrome baseline</div>
+        <div style="display:flex; gap:0.5rem; margin-top:0.3rem;">
+          <div style="width:60px; height:6px; background:#00b4d8; border-radius:3px;"></div>
+          <div style="width:26px; height:6px; background:rgba(255,255,255,0.15); border-radius:3px;"></div>
+        </div>
+      </div>
+      <div class="img-caption">Sleeping Tabs — Edge's measurable performance edge, reducing RAM by up to 82%</div>
+    </div>
+  </div>
+</section>
+
+<!-- PULL QUOTE 2 -->
+<div class="pull-quote full-bleed">
+  <blockquote>
+    "The browser is the new operating system of the digital age — and Microsoft can't afford to lose this battlefield twice."
+    <cite>— Edge Product Vision Statement</cite>
+  </blockquote>
+</div>
+
+<!-- SWOT -->
+<section id="swot">
+  <span class="section-label">§ 05 — Strategic Analysis</span>
+  <h2 class="section-title" style="margin-bottom: 3rem;">SWOT</h2>
+
+  <div class="swot-grid">
+    <div class="swot-cell swot-s">
+      <div class="swot-title">Strengths</div>
+      <ul class="swot-list">
+        <li>Chromium compatibility — broad web support</li>
+        <li>AI-first with Copilot (GPT-4) integration</li>
+        <li>Strongest enterprise features in market</li>
+        <li>Microsoft 365, Azure, Windows ecosystem</li>
+        <li>Privacy tools: SmartScreen, tracking prevention</li>
+        <li>Performance: sleeping tabs, 82% memory reduction</li>
+        <li>Default on 1.4B Windows devices</li>
+        <li>Financial backing from Microsoft</li>
+      </ul>
+    </div>
+    <div class="swot-cell swot-w">
+      <div class="swot-title">Weaknesses</div>
+      <ul class="swot-list">
+        <li>Legacy brand baggage from Internet Explorer</li>
+        <li>Perceived as "forced" on Windows users</li>
+        <li>Weaker mobile presence vs Chrome/Safari</li>
+        <li>Smaller extension library than Chrome</li>
+        <li>Feature overload confuses new users</li>
+        <li>Promotional content feels intrusive</li>
+        <li>Less developer community engagement</li>
+        <li>Still catching up to Chrome in total users</li>
+      </ul>
+    </div>
+    <div class="swot-cell swot-o">
+      <div class="swot-title">Opportunities</div>
+      <ul class="swot-list">
+        <li>AI browser wars — first-mover via Copilot</li>
+        <li>Chrome antitrust scrutiny creates market opening</li>
+        <li>Growing privacy concerns benefit Edge's positioning</li>
+        <li>Hybrid work driving Microsoft 365 adoption</li>
+        <li>Emerging markets alongside Windows growth</li>
+        <li>Gaming integration via Xbox Cloud Gaming</li>
+        <li>Education sector expansion post-pandemic</li>
+      </ul>
+    </div>
+    <div class="swot-cell swot-t">
+      <div class="swot-title">Threats</div>
+      <ul class="swot-list">
+        <li>Chrome's 63% market share dominance</li>
+        <li>Apple's iOS default browser restrictions</li>
+        <li>Privacy browsers: Brave, DuckDuckGo</li>
+        <li>Regulatory scrutiny on default browser practices</li>
+        <li>Open-source alternatives gaining traction</li>
+        <li>User inertia and high switching costs</li>
+        <li>Rapid AI innovation from all competitors</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- COMPETITIVE ANALYSIS -->
+<section>
+  <span class="section-label">§ 06 — Competitive Landscape</span>
+  <h2 class="section-title" style="margin-bottom: 2.5rem;">How Edge<br><em>Actually</em> Stacks Up.</h2>
+
+  <table class="mkt-table">
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>Edge</th>
+        <th>Chrome</th>
+        <th>Safari</th>
+        <th>Firefox</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>AI Integration</strong></td>
+        <td><span class="hl">✓ Copilot (Best)</span></td>
+        <td>Bard/Gemini</td>
+        <td><span class="hl-warn">✗ None</span></td>
+        <td><span class="hl-warn">✗ None</span></td>
+      </tr>
+      <tr>
+        <td><strong>Privacy</strong></td>
+        <td>Strong</td>
+        <td>Moderate</td>
+        <td>Excellent</td>
+        <td>Excellent</td>
+      </tr>
+      <tr>
+        <td><strong>Performance</strong></td>
+        <td>Excellent</td>
+        <td>Excellent</td>
+        <td>Excellent</td>
+        <td>Good</td>
+      </tr>
+      <tr>
+        <td><strong>Enterprise</strong></td>
+        <td><span class="hl">✓ IE Mode, AAD</span></td>
+        <td>Chrome Enterprise</td>
+        <td>Limited</td>
+        <td>Limited</td>
+      </tr>
+      <tr>
+        <td><strong>Extensions</strong></td>
+        <td>Good (smaller library)</td>
+        <td><span class="hl">✓ Best (180k+)</span></td>
+        <td>Limited</td>
+        <td>Good</td>
+      </tr>
+      <tr>
+        <td><strong>Cross-Platform</strong></td>
+        <td>All platforms</td>
+        <td>All platforms</td>
+        <td>Apple only</td>
+        <td>All platforms</td>
+      </tr>
+      <tr>
+        <td><strong>Ecosystem</strong></td>
+        <td>Microsoft 365</td>
+        <td>Google Workspace</td>
+        <td>Apple Ecosystem</td>
+        <td>Open source</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- LESSONS -->
+<section id="lessons">
+  <span class="section-label">§ 07 — Product Management Lessons</span>
+  <h2 class="section-title">What Edge<br>Teaches <em>Us</em><br>About Product.</h2>
+  <p class="lead">Microsoft's Edge story is one of the most instructive in modern product management — not because it's a failure, but because it's a partial success that reveals how technical excellence alone cannot overcome perception, trust, and coercion.</p>
+
+  <!-- Browser market share timeline infographic -->
+  <div class="photo-full" style="margin-bottom: 3rem;">
+    <div class="img-frame" style="height: 280px; background: #f5f2ec; border:1px solid #d8d3c8; display:flex; align-items:center; justify-content:center; padding: 2.5rem; gap:2rem; flex-wrap:wrap;">
+      <div style="flex:1; min-width:200px;">
+        <div style="font-family:'DM Mono',monospace; font-size:0.62rem; letter-spacing:0.18em; text-transform:uppercase; color:#8a8a8a; margin-bottom:1.5rem;">Edge Growth 2020 → 2024</div>
+        <div style="display:flex; flex-direction:column; gap:0.8rem;">
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <div style="font-family:'DM Mono',monospace; font-size:0.7rem; color:#8a8a8a; width:2.5rem;">2020</div>
+            <div style="flex:1; background:#e8e3dc; height:8px; border-radius:4px; overflow:hidden;">
+              <div style="width:3.4%; height:100%; background:#0078d4; border-radius:4px;"></div>
+            </div>
+            <div style="font-family:'Syne',sans-serif; font-size:0.85rem; font-weight:700; color:#0078d4; width:2.5rem;">3.4%</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <div style="font-family:'DM Mono',monospace; font-size:0.7rem; color:#8a8a8a; width:2.5rem;">2021</div>
+            <div style="flex:1; background:#e8e3dc; height:8px; border-radius:4px; overflow:hidden;">
+              <div style="width:6%; height:100%; background:#0078d4; border-radius:4px;"></div>
+            </div>
+            <div style="font-family:'Syne',sans-serif; font-size:0.85rem; font-weight:700; color:#0078d4; width:2.5rem;">6%</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <div style="font-family:'DM Mono',monospace; font-size:0.7rem; color:#8a8a8a; width:2.5rem;">2022</div>
+            <div style="flex:1; background:#e8e3dc; height:8px; border-radius:4px; overflow:hidden;">
+              <div style="width:9%; height:100%; background:#0078d4; border-radius:4px;"></div>
+            </div>
+            <div style="font-family:'Syne',sans-serif; font-size:0.85rem; font-weight:700; color:#0078d4; width:2.5rem;">9%</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <div style="font-family:'DM Mono',monospace; font-size:0.7rem; color:#8a8a8a; width:2.5rem;">2023</div>
+            <div style="flex:1; background:#e8e3dc; height:8px; border-radius:4px; overflow:hidden;">
+              <div style="width:11%; height:100%; background:#0078d4; border-radius:4px;"></div>
+            </div>
+            <div style="font-family:'Syne',sans-serif; font-size:0.85rem; font-weight:700; color:#0078d4; width:2.5rem;">11%</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <div style="font-family:'DM Mono',monospace; font-size:0.7rem; color:#8a8a8a; width:2.5rem;">2024</div>
+            <div style="flex:1; background:#e8e3dc; height:8px; border-radius:4px; overflow:hidden;">
+              <div style="width:13.3%; height:100%; background:#00b4d8; border-radius:4px;"></div>
+            </div>
+            <div style="font-family:'Syne',sans-serif; font-size:0.85rem; font-weight:700; color:#00b4d8; width:2.5rem;">13.3%</div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center; padding:1.5rem; border-left:1px solid #d8d3c8; min-width:160px;">
+        <div style="font-family:'DM Mono',monospace; font-size:0.6rem; letter-spacing:0.15em; text-transform:uppercase; color:#8a8a8a; margin-bottom:0.5rem;">4-year growth</div>
+        <div style="font-family:'Syne',sans-serif; font-size:3rem; font-weight:800; color:#0f0f0f; line-height:1;">~4×</div>
+        <div style="font-family:'DM Sans',sans-serif; font-size:0.78rem; color:#8a8a8a; margin-top:0.4rem;">3.4% → 13.3%</div>
+        <div style="margin-top:1rem; font-family:'DM Mono',monospace; font-size:0.6rem; letter-spacing:0.1em; color:#0078d4; text-transform:uppercase;">Still #3 globally</div>
+      </div>
+    </div>
+    <div class="img-caption">Edge market share growth 2020–2025 — nearly 4× increase, yet Chrome's 63.5% remains a distant mountain</div>
+  </div>
+
+  <div class="lessons-grid">
+    <div class="lesson">
+      <span class="lesson-icon">🔄</span>
+      <h3>Know When to Pivot</h3>
+      <p>Admitting EdgeHTML failure and adopting Chromium was uncomfortable but honest. Pivoting when the data is clear saves products. Ego kills them.</p>
+    </div>
+    <div class="lesson">
+      <span class="lesson-icon">🎯</span>
+      <h3>Find Your Niche</h3>
+      <p>Don't try to beat Chrome everywhere. Edge dominates enterprise, AI-first browsing, and the Microsoft ecosystem. Dominate specific segments where you have genuine advantages.</p>
+    </div>
+    <div class="lesson">
+      <span class="lesson-icon">🔗</span>
+      <h3>Leverage Ecosystem</h3>
+      <p>Integration with Windows, Office 365, and Azure created unique value no standalone browser could replicate. Ecosystem synergy is a moat.</p>
+    </div>
+    <div class="lesson">
+      <span class="lesson-icon">⚡</span>
+      <h3>Iterate Rapidly</h3>
+      <p>Consistent 4–6 week release cycles maintain momentum. Legacy Edge's twice-yearly updates were a death sentence. Speed of iteration signals commitment.</p>
+    </div>
+    <div class="lesson">
+      <span class="lesson-icon">❤️</span>
+      <h3>Earn Trust, Don't Force It</h3>
+      <p>Microsoft's biggest lesson: coercing users never builds loyalty. Every forced redirect, every aggressive pop-up reinforced the narrative that Edge prioritises Microsoft over the user.</p>
+    </div>
+    <div class="lesson">
+      <span class="lesson-icon">🎨</span>
+      <h3>UX is Strategy</h3>
+      <p>Feature overload is a product failure. Promotional content that feels like ads erodes trust. Design for the user's goal, not the company's revenue metric.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <h2>Microsoft Edge</h2>
+    <p>A Product Case Study</p>
+  </div>
+  <div class="footer-right">
+    <p>A case study / product study by</p>
+    <p><span>Siddhanta Ghosh</span></p>
+  </div>
+</footer>
+
+</body>
+</html>
